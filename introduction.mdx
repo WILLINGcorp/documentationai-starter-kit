@@ -1,0 +1,133 @@
+---
+title: Introduction to vAulth
+description: Discover vAulth, the comprehensive compliance platform powered by ModelBoard, designed to help creators, producers, studios, and platforms achieve global regulatory compliance using decentralized technologies.
+---
+
+<Callout kind="info" title="Starter Kit Template">
+
+This documentation was generated as a starter kit template based on your brand. Please review and customize the content to accurately reflect your product's features, APIs, and capabilities.
+
+</Callout>
+
+## Overview
+
+vAulth powers ModelBoard's compliance portal, enabling creators, producers, studios, and platforms to manage regulatory compliance globally. Built on the Trust-Triangle Protocol, it leverages Decentralized Identifiers (`DIDs`), Verifiable Credentials (`VCs`), and Zero-Knowledge Proofs (`ZKPs`) for secure, decentralized identity and agreement management. You achieve fast, accurate verification and legally binding digital contracts without centralized vulnerabilities.
+
+This platform streamlines identity verification (`IDV`, `KYB`), digital agreements, and compliance tracking, supporting over 200 countries with AI-powered analysis under 30 seconds and 99.9% accuracy.
+
+## Key Features
+
+Explore the core capabilities that make vAulth essential for the content industry.
+
+<Columns cols={3}>
+
+<Card title="Identity Verification" icon="user-check" href="#identity-verification">
+
+Multi-layered `IDV` and `KYB` with liveness detection, document authentication, and decentralized identifiers for individuals and businesses.
+
+</Card>
+
+<Card title="Digital Agreements" icon="file-signature" href="#digital-agreements">
+
+Legally binding e-signatures, model releases, copyrights, and consent proofs with immutable, multi-party workflows.
+
+</Card>
+
+<Card title="Compliance & Custody" icon="shield-check" href="#compliance">
+
+Complete regulatory tools with entity verification, audit trails, and global coverage for 50+ entity types.
+
+</Card>
+
+</Columns>
+
+## Benefits for Creators and Businesses
+
+vAulth reduces onboarding time, minimizes fraud risks, and ensures legal compliance across decentralized networks. Creators protect intellectual property with verified ownership records. Studios scale business verification 24/7. Platforms integrate `Web3`-compatible tools for infinite scalability. Achieve confidence in every transaction with tamper-proof records and cryptographic proofs.
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+
+<Step title="Sign Up" icon="user-plus">
+
+Create your account at `https://dashboard.example.com/signup`.
+
+</Step>
+
+<Step title="Get API Key" icon="key">
+
+Generate your API key from the dashboard settings.
+
+<CodeGroup tabs="cURL,JavaScript">
+
+````bash
+curl -X POST https://api.example.com/v1/auth/api-key \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -d '{"name": "My App"}'
+````
+
+````javascript
+const response = await fetch('https://api.example.com/v1/auth/api-key', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer YOUR_TOKEN',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({ name: 'My App' })
+});
+const data = await response.json();
+console.log(data.apiKey);
+````
+
+</CodeGroup>
+
+</Step>
+
+<Step title="Verify Identity" icon="check-circle">
+
+Use the API to start your first verification.
+
+<ParamField path="userId" param-type="string" required="true">
+
+Unique user identifier.
+
+</ParamField>
+
+<ParamField query="type" param-type="string" required="true">
+
+Set to `idv` or `kyb`.
+
+</ParamField>
+
+</Step>
+
+</Steps>
+
+## Next Steps
+
+<Card title="Quickstart Guide" icon="zap" href="/quickstart">
+
+Follow the full setup tutorial.
+
+</Card>
+
+<Card title="Authentication" icon="lock" href="/authentication">
+
+Secure your API access.
+
+</Card>
+
+<Card title="API Reference" icon="code" href="/api-reference">
+
+Explore all endpoints.
+
+</Card>
+
+<Callout kind="tip">
+
+Ready to build? Head to the [Quickstart](/quickstart) for hands-on integration.
+
+</Callout>

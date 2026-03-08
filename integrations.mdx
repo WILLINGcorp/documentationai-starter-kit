@@ -1,0 +1,208 @@
+---
+title: Integrations and SDK Usage
+description: Connect vAulth with your existing tools and platforms using webhooks, APIs, and the ModelBoard Distribution SDK for seamless compliance automation.
+---
+
+## Overview
+
+Integrate vAulth seamlessly into your compliance workflows with webhooks, REST APIs, and the ModelBoard Distribution SDK. These tools enable real-time notifications, custom automation, and easy distribution of compliance data for creators, studios, and platforms.
+
+Use webhooks for event-driven updates like identity verification completion. Leverage the SDK for programmatic distribution of Model Releases and consent proofs. APIs provide granular control for advanced workflows.
+
+<Columns cols={3}>
+  <Card title="Webhooks" icon="zap" href="#webhooks">
+    Receive real-time events without polling.
+  </Card>
+  <Card title="SDK" icon="package" href="#sdk">
+    Distribute compliance artifacts easily.
+  </Card>
+  <Card title="APIs" icon="api" href="#apis">
+    Build custom compliance integrations.
+  </Card>
+</Columns>
+
+## Webhooks and Third-Party Integrations
+
+Set up webhooks to get notified of events like `identity.verified` or `agreement.signed`. Configure them in your vAulth dashboard at `https://dashboard.example.com/webhooks`.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to the Webhooks section and click "New Webhook".
+    
+    Enter your endpoint URL, e.g., `https://your-webhook-url.com/vaulth`.
+    
+    Select events: `identity.verified`, `kyb.approved`, `release.signed`.
+  </Step>
+  <Step title="Handle Payload" icon="code">
+    Implement a secure endpoint to process payloads.
+  </Step>
+  <Step title="Test Integration" icon="play">
+    Use the dashboard test button to simulate events.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Node.js,Python">
+  ```javascript
+  const express = require('express');
+  const app = express();
+  app.use(express.json());
+
+  app.post('/vaulth', (req, res) => {
+    const event = req.headers['x-vaulth-signature'];
+    const payload = req.body;
+    
+    if (payload.event === 'identity.verified') {
+      console.log(`User ${payload.data.userId} verified`);
+      // Trigger your workflow
+    }
+    
+    res.status(200).json({ received: true });
+  });
+
+  app.listen(3000);
+  ```
+  ```python
+  from flask import Flask, request, jsonify
+
+  app = Flask(__name__)
+
+  @app.route('/vaulth', methods=['POST'])
+  def webhook():
+      event = request.headers.get('X-Vaulth-Signature')
+      payload = request.json
+      
+      if payload['event'] == 'identity.verified':
+          print(f"User {payload['data']['userId']} verified")
+          # Trigger your workflow
+      
+      return jsonify({'received': True}), 200
+
+  if __name__ == '__main__':
+      app.run(port=3000)
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Always verify webhook signatures using your secret from the dashboard to prevent tampering.
+</Callout>
+
+## ModelBoard Distribution SDK
+
+The ModelBoard SDK simplifies sharing compliance artifacts like Model Releases and Verifiable Credentials. Install via your package manager.
+
+<Tabs>
+  <Tab title="npm (JavaScript)" icon="package">
+    ```bash
+    npm install @vaulth/modelboard-sdk
+    ```
+    
+    ```javascript
+    import { ModelBoardSDK } from '@vaulth/modelboard-sdk';
+    
+    const sdk = new ModelBoardSDK({ apiKey: 'YOUR_API_KEY' });
+    
+    const release = await sdk.createModelRelease({
+      userId: 'user_123',
+      projectId: 'proj_456',
+      consent: true
+    });
+    
+    await sdk.distributeRelease(release.id, ['studio@example.com']);
+    ```
+  </Tab>
+  <Tab title="pip (Python)" icon="python">
+    ```bash
+    pip install vaulth-modelboard-sdk
+    ```
+    
+    ```python
+    from vaulth_modelboard import ModelBoardSDK
+    
+    sdk = ModelBoardSDK(api_key='YOUR_API_KEY')
+    
+    release = sdk.create_model_release(
+        user_id='user_123',
+        project_id='proj_456',
+        consent=True
+    )
+    
+    sdk.distribute_release(release.id, ['studio@example.com'])
+    ```
+  </Tab>
+</Tabs>
+
+## API Endpoints for Custom Workflows
+
+Build custom integrations using REST APIs at `https://api.example.com/v1`.
+
+<Request tabs="cURL,JavaScript">
+  ```bash
+  curl -X POST https://api.example.com/v1/identities/verify \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "userId": "user_123",
+      "documents": ["passport.jpg"]
+    }'
+  ```
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/identities/verify', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      userId: 'user_123',
+      documents: ['passport.jpg']
+    })
+  });
+  ```
+</Request>
+
+<Response tabs="200,400">
+  ```json
+  {
+    "status": "success",
+    "data": {
+      "verificationId": "verif_789",
+      "status": "pending",
+      "userId": "user_123"
+    }
+  }
+  ```
+  ```json
+  {
+    "status": "error",
+    "message": "Invalid documents provided"
+  }
+  ```
+</Response>
+
+<ParamField path="userId" param-type="string" required="true">
+  Unique user identifier from your system.
+</ParamField>
+
+<ParamField body="documents" param-type="array" required="true">
+  Array of document URLs or base64 data.
+</ParamField>
+
+## Best Practices
+
+Follow these guidelines for secure and scalable integrations.
+
+<Expandable title="Secure Data Exchange" default-open="true">
+  - Use HTTPS for all endpoints.
+  - Rotate API keys regularly.
+  - Implement rate limiting: `<100` requests per minute per key.
+</Expandable>
+
+<Expandable title="Scalability Tips">
+  - Use webhooks over polling for real-time updates.
+  - Batch API calls for bulk verifications.
+  - Monitor usage via dashboard analytics.
+</Expandable>
+
+<Callout kind="alert">
+  Never expose `YOUR_API_KEY` in client-side code. Store securely in environment variables.
+</Callout>

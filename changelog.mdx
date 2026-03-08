@@ -1,0 +1,129 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and new features in vAulth to stay informed about platform enhancements and compliance standards.
+---
+
+## Recent Releases
+
+<Callout kind="info">
+Subscribe to our changelog feed at `https://docs.example.com/changelog.xml` or join the Discord community to receive notifications about new releases and important updates.
+</Callout>
+
+Stay current with the latest enhancements in identity verification, agreement management, and compliance tools.
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added advanced liveness detection for IDV with support for 200+ countries and `<99.9%` accuracy.
+- Introduced multi-party signing workflows for Model Release Agreements, including template library.
+
+## Improvements
+
+- Enhanced KYB process with 24/7 processing and coverage for 50+ entity types.
+- Optimized DID verification for Web3 compatibility and infinite scalability.
+
+## Bug Fixes
+
+- Fixed intermittent failures in document authentication during peak hours.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.2.0" tags={["bugfix", "security"]}>
+
+## Security Updates
+
+- Implemented Zero-Knowledge Proofs (ZKPs) for consent proofing and immutable audit trails.
+
+## Bug Fixes
+
+- Resolved issues with domain verification in the Trust-Triangle Protocol.
+- Patched potential vulnerabilities in e-signature timestamping.
+
+## Improvements
+
+- Reduced verification time to `<30s` for most IDV requests.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.1.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Launched copyright ownership records with licensing agreements.
+- Added business legitimacy checks for studios and agencies.
+
+## Breaking Changes
+
+- Updated API endpoints for agreements; migrate to new paths like `/v1/agreements/sign`.
+
+## Bug Fixes
+
+- Corrected display name authentication flows.
+
+</Update>
+
+## Upcoming Roadmap
+
+<Columns cols={3}>
+  <Card title="Q4 2024" icon="zap" href="#roadmap-q4">
+    AI-powered compliance scoring and automated regulatory checks.
+  </Card>
+  <Card title="Q1 2025" icon="shield" href="#roadmap-q1">
+    Expanded Web3 integrations with full DID/VC support.
+  </Card>
+  <Card title="Q2 2025" icon="trending-up" href="#roadmap-q2">
+    Global custody solutions for content creators.
+  </Card>
+</Columns>
+
+## How to Upgrade
+
+Follow these steps to update your vAulth integration to the latest version.
+
+<Steps>
+  <Step title="Check Current Version" icon="package">
+    Query your API version:
+    
+````javascript
+const response = await fetch('https://api.example.com/v1/version');
+const data = await response.json();
+console.log(data.version); // e.g., "1.2.0"
+````
+  </Step>
+  <Step title="Update SDK" icon="download">
+    <Tabs>
+      <Tab title="npm" icon="package">
+````bash
+npm update @vaulth/sdk
+````
+      </Tab>
+      <Tab title="Python" icon="python">
+````bash
+pip install --upgrade vaulth-sdk
+````
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Test Integration" icon="play-circle">
+    Run your verification flow and check for deprecations.
+    
+    <Callout kind="tip">
+    Review the migration guide in your dashboard at `https://dashboard.example.com/settings`.
+    </Callout>
+  </Step>
+  <Step title="Deploy" icon="rocket">
+    Deploy changes and monitor for issues.
+  </Step>
+</Steps>
+
+<Expandable title="Migration Guide for v1.3.0" default-open="false">
+For breaking changes in agreements API:
+
+| Old Endpoint | New Endpoint | Notes |
+|--------------|--------------|-------|
+| `/agreements/sign` | `/v1/agreements/multi-sign` | Supports multi-party |
+| `/idv/verify` | `/v1/idv/liveness` | Adds liveness detection |
+
+Update your code accordingly.
+</Expandable>
